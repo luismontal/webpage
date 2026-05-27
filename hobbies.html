@@ -48,32 +48,37 @@
 
     .gallery {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(2, 1fr);
       gap: 20px;
+      align-items: start;
+    }
+
+    .media-card {
+      background: #fafafa;
+      border-radius: 12px;
+      padding: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
     }
 
     .gallery img,
-    .single-image img {
+    .gallery video,
+    .single-image img,
+    .video-wrapper video {
       width: 100%;
-      height: 260px;
-      object-fit: cover;
+      height: auto;
+      max-height: 420px;
+      object-fit: contain;
       border-radius: 12px;
       display: block;
+      background: #000;
     }
 
     .single-image {
       margin-bottom: 25px;
     }
 
-    video,
-    iframe {
-      width: 100%;
+    .video-wrapper {
       max-width: 800px;
-      height: 450px;
-      border-radius: 12px;
-      display: block;
-      margin-top: 20px;
-      border: none;
     }
 
     .note {
@@ -87,6 +92,17 @@
       padding: 30px;
       color: #666;
     }
+
+    @media (max-width: 700px) {
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        margin: 20px;
+        padding: 20px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -97,42 +113,37 @@
   <section>
     <h2>Theatre</h2>
     <div class="gallery">
-      <img src="chismas.jpg" alt="Theatre stage with red curtains" />
-      <img src="show.JPG" alt="Audience watching a theatre performance" />
-      <img src="chismas_2.jpg" alt="Theatre lights and stage" />
-      <video controls>
-      <source src="show.mp4" type="video/mp4" />
-      Your browser does not support the video tag.
-    </video>
+      <div class="media-card">
+        <img src="chismas.jpg" alt="Theatre stage with red curtains" />
+      </div>
+      <div class="media-card">
+        <img src="show.JPG" alt="Audience watching a theatre performance" />
+      </div>
+      <div class="media-card">
+        <img src="chismas_2.jpg" alt="Theatre lights and stage" />
+      </div>
+      <div class="media-card">
+        <video controls>
+          <source src="show.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+      </div>
     </div>
   </section>
 
   <section>
     <h2>Guitarrist</h2>
-    <div class="single-image">
-      <img src="pista3_2.jpg" alt="Guitarist playing guitar" />
+    <div class="gallery">
+      <div class="media-card">
+        <img src="pista3_2.jpg" alt="Guitarist playing guitar" />
+      </div>
+      <div class="media-card">
+        <video controls>
+          <source src="pista3.mp4#t=10,35" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+      </div>
     </div>
-
-    <!-- Option 1: Local video file with a selected seconds range.
-         Replace "guitar-video.mp4" with your own video filename.
-         The example below starts at second 10 and ends at second 35. -->
-    <video controls>
-      <source src="pista3.mp4#t=10,35" type="video/mp4" />
-      Your browser does not support the video tag.
-    </video>
-
-    <!-- Option 2: YouTube video with selected start and end seconds.
-         Replace VIDEO_ID with the YouTube video ID.
-         start=10 means start at second 10.
-         end=35 means stop at second 35.
-
-    <iframe
-      src="https://www.youtube.com/embed/VIDEO_ID?start=10&end=35"
-      title="Guitarist video"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-      allowfullscreen>
-    </iframe>
-    -->
 
     <p class="note">
       Yes, you can select a range of seconds. For a local video, use <strong>#t=start,end</strong>. For YouTube, use <strong>?start=10&end=35</strong> in the embed URL.
@@ -142,9 +153,15 @@
   <section>
     <h2>Cycling</h2>
     <div class="gallery">
-      <img src="bici.jpg" alt="Cyclist riding on a road" />
-      <img src="bici_2.jpg" alt="Cycling through mountains" />
-      <img src="bici_3.jpg" alt="Cycling through mountains" />
+      <div class="media-card">
+        <img src="bici.jpg" alt="Cyclist riding on a road" />
+      </div>
+      <div class="media-card">
+        <img src="bici_2.jpg" alt="Cycling through mountains" />
+      </div>
+      <div class="media-card">
+        <img src="bici_3.jpg" alt="Cycling through mountains" />
+      </div>
     </div>
   </section>
 
@@ -153,4 +170,3 @@
   </footer>
 </body>
 </html>
-
