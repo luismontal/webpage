@@ -1,5 +1,181 @@
 <!DOCTYPE html>
 <html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Theatre, Guitarist and Cycling</title>
+
+  <style>
+    :root {
+      --max: 1100px;
+      --pad: 24px;
+      --border: #e5e5e5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 var(--pad);
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .site-header .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 60px;
+      gap: 16px;
+    }
+
+    .brand {
+      color: #111;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 1.05rem;
+      white-space: nowrap;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      color: #333;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    .nav a:hover {
+      color: #000;
+      text-decoration: underline;
+    }
+
+    main {
+      padding-top: 10px;
+    }
+
+    section {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 30px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    }
+
+    h1 {
+      max-width: 1100px;
+      margin: 40px auto 0;
+      padding: 0 30px;
+      font-size: 2.5rem;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      border-bottom: 3px solid #111;
+      padding-bottom: 10px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .media-card {
+      background: #fafafa;
+      border-radius: 12px;
+      padding: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .gallery img,
+    .gallery video,
+    .single-image img,
+    .video-wrapper video {
+      width: 100%;
+      height: auto;
+      max-height: 420px;
+      object-fit: contain;
+      border-radius: 12px;
+      display: block;
+      background: #000;
+    }
+
+    .single-image {
+      margin-bottom: 25px;
+    }
+
+    .video-wrapper {
+      max-width: 800px;
+    }
+
+    .note {
+      margin-top: 12px;
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #666;
+    }
+
+    @media (max-width: 700px) {
+      .site-header .container {
+        flex-direction: column;
+        align-items: flex-start;
+        padding-top: 14px;
+        padding-bottom: 14px;
+      }
+
+      .nav {
+        gap: 12px;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        margin: 20px;
+        padding: 20px;
+      }
+
+      h1 {
+        margin: 30px 20px 0;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
   <header class="site-header">
     <div class="container">
       <a class="brand" href="#">Luis Montal de Grandes</a>
@@ -13,10 +189,9 @@
       </nav>
     </div>
   </header>
-<body>
-  <header>
+
+  <main>
     <h1>Hobbies</h1>
-  </header>
 
   <section>
     <h2>Theatre</h2>
@@ -52,6 +227,10 @@
         </video>
       </div>
     </div>
+
+    <p class="note">
+      Yes, you can select a range of seconds. For a local video, use <strong>#t=start,end</strong>. For YouTube, use <strong>?start=10&end=35</strong> in the embed URL.
+    </p>
   </section>
 
   <section>
@@ -68,6 +247,8 @@
       </div>
     </div>
   </section>
+
+  </main>
 
   <footer>
     <p>Created with HTML and CSS</p>
